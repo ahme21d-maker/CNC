@@ -3,254 +3,1151 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الملاحظات والمواد</title>
+  <title>دليل الطالب من CNC</title>
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      line-height: 1.6;
+    :root {
+      --bg-main: #0e0e0e;
+      --bg-surface: #181818;
+      --bg-card: #1f1f1f;
+      --bg-hover: #292929;
+      --border: #2e2e2e;
+      --mustard: #e1ad01;
+      --mustard-hover: #f2be1a;
+      --mustard-soft: rgba(225, 173, 1, 0.12);
+      --text-main: #f5f5f5;
+      --text-muted: #a3a3a3;
+      --radius: 14px;
     }
-    header {
-      background: #1e293b;
-      padding: 16px 20px;
-      border-bottom: 1px solid #334155;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+      flex-direction: column;
+    }
+
+    /* Sticky Header */
+    header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
       align-items: center;
       justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    header h1 {
-      margin: 0;
-      font-size: 1.2rem;
-    }
-    .controls {
+
+    .brand {
       display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 58px;
+      height: 44px;
+      border-radius: 10px;
+      background: #000000;
+      border: 1px solid rgba(225, 173, 1, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      box-shadow: 0 0 14px rgba(225, 173, 1, 0.16);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--mustard);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-    input, select, button, textarea {
-      font-family: inherit;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 8px 12px;
-      font-size: 0.95rem;
+
+    .owner-pill {
+      background: rgba(225, 173, 1, 0.18);
+      color: var(--mustard);
+      border: 1px solid rgba(225, 173, 1, 0.5);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
     }
-    button {
-      background: #2563eb;
-      border-color: #2563eb;
+
+    .nav-btn {
+      background: var(--mustard-soft);
+      color: var(--mustard);
+      border: 1px solid rgba(225, 173, 1, 0.35);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
       cursor: pointer;
-      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    button:hover { background: #1d4ed8; }
+
+    .nav-btn:hover {
+      background: var(--mustard);
+      color: #0e0e0e;
+    }
+
+    .btn-danger-sm {
+      background: transparent;
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-danger-sm:hover {
+      background: rgba(239, 68, 68, 0.16);
+    }
+
+    /* Main Content Container */
     main {
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 0 16px;
+      flex: 1;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
     }
-    .add-box {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 20px;
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb button {
+      background: none;
+      border: none;
+      color: var(--mustard);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .breadcrumb button:hover {
+      text-decoration: underline;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Owner Admin Panel */
+    .admin-panel {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid rgba(225, 173, 1, 0.45);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .admin-panel.open {
+      display: block;
+    }
+
+    .admin-grid {
       display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .admin-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
-    .grid {
+
+    /* Folder Grid */
+    .grid-folders {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
     }
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
+
+    .folder-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .folder-card:hover {
+      background: var(--bg-hover);
+      border-color: var(--mustard);
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(225, 173, 1, 0.12);
+    }
+
+    .folder-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: var(--mustard-soft);
+      color: var(--mustard);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .folder-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .folder-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* File Cards */
+    .files-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .file-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .file-card:hover {
+      border-color: rgba(225, 173, 1, 0.55);
+      background: var(--bg-hover);
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .file-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--mustard);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .file-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .file-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-preview {
+      background: var(--mustard);
+      color: #0e0e0e;
+      border: none;
+      padding: 9px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-preview:hover {
+      background: var(--mustard-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Contributions Box */
+    .contrib-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 24px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 38px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-surface);
+      border: 1px solid rgba(225, 173, 1, 0.4);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-content.small {
+      max-width: 480px;
+    }
+
+    .modal-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #141414;
+    }
+
+    .modal-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--mustard);
+    }
+
+    .btn-close {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .btn-close:hover {
+      color: var(--text-main);
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+      background: #0b0b0b;
+    }
+
+    .drive-viewer {
+      background: #161616;
+      border: 1px solid var(--border);
       border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .drive-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #1e1e1e;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .drive-toolbar strong {
+      color: var(--text-main);
+    }
+
+    .drive-sheet {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      background: radial-gradient(circle at top, rgba(225, 173, 1, 0.08), transparent 60%);
+    }
+
+    .sheet-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: var(--mustard-soft);
+      border: 1px solid rgba(225, 173, 1, 0.35);
+      color: var(--mustard);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sheet-lines {
+      width: 100%;
+      max-width: 440px;
+      background: #121212;
+      border: 1px solid var(--border);
+      border-radius: 10px;
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      margin-top: 6px;
     }
-    .badge {
-      align-self: flex-start;
-      background: #334155;
-      color: #93c5fd;
-      padding: 2px 10px;
-      border-radius: 999px;
+
+    .skeleton-line {
+      height: 9px;
+      border-radius: 99px;
+      background: #262626;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #141414;
+    }
+
+    .preview-note {
       font-size: 0.8rem;
+      color: var(--text-muted);
     }
-    .card h3 { margin: 0; font-size: 1.05rem; }
-    .card p { margin: 0; color: #cbd5e1; font-size: 0.95rem; }
-    .empty {
-      text-align: center;
-      padding: 40px 16px;
-      color: #94a3b8;
-      background: #1e293b;
-      border-radius: 12px;
-      border: 1px dashed #475569;
+
+    .form-group {
+      margin-bottom: 14px;
     }
-    .danger {
-      background: transparent;
-      border-color: #ef4444;
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--mustard);
+    }
+
+    .error-text {
       color: #fca5a5;
-      padding: 5px 10px;
       font-size: 0.85rem;
-      align-self: flex-end;
+      margin-bottom: 10px;
+      min-height: 18px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 20px 16px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .affiliation {
+      color: var(--mustard);
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .credits {
+      direction: ltr;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      .file-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .card-actions,
+      .btn-preview {
+        width: 100%;
+      }
+      header {
+        padding: 12px 14px;
+      }
+      .brand-title {
+        font-size: 1.05rem;
+      }
     }
   </style>
 </head>
 <body>
+
+  <!-- Header with inline mustard-gold geometric CNC SVG logo -->
   <header>
-    <h1>دفتر الملاحظات والمواد</h1>
-    <div class="controls">
-      <input id="searchInput" type="search" placeholder="ابحث في الملاحظات..." />
-      <select id="filterSelect">
-        <option value="الكل">كل المواد</option>
-      </select>
+    <div class="brand" onclick="goHome()">
+      <div class="brand-logo" aria-label="CNC Logo">
+        <svg viewBox="0 0 180 70" width="50" height="26" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#E1AD01">
+            <path d="M10 20 L25 5 H55 V17 H30 L22 25 V45 L30 53 H55 V65 H25 L10 50 Z"/>
+            <path d="M68 5 H82 L106 43 V5 H118 V65 H104 L80 27 V65 H68 Z"/>
+            <path d="M130 20 L145 5 H175 V17 H150 L142 25 V45 L150 53 H175 V65 H145 L130 50 Z"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">دليل الطالب من CNC</div>
+        <div class="brand-sub">المحاضرات والملازم الدراسية</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <span id="ownerBadge" class="owner-pill" style="display: none;">وضع المالك</span>
+      <button id="ownerLoginBtn" class="nav-btn" type="button" onclick="handleOwnerButton()">
+        <span aria-hidden="true">🔐</span>
+        <span id="ownerLoginLabel">دخول المالك</span>
+      </button>
+      <button id="ownerLogoutBtn" class="btn-danger-sm" type="button" style="display: none;" onclick="logoutOwner()">
+        خروج
+      </button>
+      <button class="nav-btn" type="button" onclick="openContribModal()">+ إضافة مشاركة</button>
     </div>
   </header>
 
   <main>
-    <section class="add-box">
-      <div class="controls">
-        <input id="subjectInput" type="text" placeholder="اسم المادة (مثلاً: رياضيات)" style="flex:1;min-width:160px;" />
-        <input id="titleInput" type="text" placeholder="عنوان الملاحظة" style="flex:2;min-width:200px;" />
+    <div id="breadcrumb" class="breadcrumb"></div>
+
+    <!-- Owner Management Panel (Visible only after ahmed / ahmed21@100 login) -->
+    <section id="ownerPanel" class="admin-panel" aria-label="لوحة إدارة المالك">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <h2 style="font-size:1.05rem;color:var(--mustard);">لوحة إدارة المالك</h2>
+        <button class="btn-danger-sm" type="button" onclick="resetData()">استعادة البيانات الافتراضية</button>
       </div>
-      <textarea id="bodyInput" rows="3" placeholder="اكتب محتوى الملاحظة هنا..."></textarea>
-      <button id="addBtn" type="button">إضافة ملاحظة</button>
+      <div class="admin-grid">
+        <form class="admin-box" onsubmit="addSubject(event)">
+          <strong style="font-size:0.95rem;">إضافة مادة دراسية</strong>
+          <select id="ownerSemesterSelect"></select>
+          <input type="text" id="ownerSubjectName" required placeholder="اسم المادة (مثال: قواعد البيانات)" />
+          <button type="submit" class="btn-preview">إضافة مادة</button>
+        </form>
+        <form class="admin-box" onsubmit="addFile(event)">
+          <strong style="font-size:0.95rem;">إضافة ملف / محاضرة</strong>
+          <select id="ownerSubjectSelect"></select>
+          <input type="text" id="ownerFileTitle" required placeholder="عنوان الملف (مثال: المحاضرة الأولى)" />
+          <input type="text" id="ownerFileDesc" placeholder="الوصف (افتراضي: ملف محاضرة • PDF)" />
+          <button type="submit" class="btn-preview">إضافة ملف</button>
+        </form>
+      </div>
     </section>
 
-    <section id="cardsContainer" class="grid"></section>
+    <div id="app"></div>
   </main>
 
+  <!-- Footer -->
+  <footer>
+    <div class="affiliation">
+      جامعة الفرات الأوسط التقنية - النجف | كلية البوليتكنك | قسم هندسة تقنيات البرمجيات والذكاء الاصطناعي
+    </div>
+    <div class="credits">
+      Design by Ahmed Musafir<br />
+      with Habib Muthaher and Ali Kareem
+    </div>
+  </footer>
+
+  <!-- Owner Login Modal -->
+  <div id="ownerLoginModal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'ownerLoginModal')">
+    <div class="modal-content small">
+      <div class="modal-header">
+        <div class="modal-title">تسجيل دخول المالك</div>
+        <button class="btn-close" onclick="closeModal('ownerLoginModal')" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="ownerLoginForm" onsubmit="submitOwnerLogin(event)">
+          <div class="form-group">
+            <label for="ownerUserInput">اسم المستخدم</label>
+            <input type="text" id="ownerUserInput" required autocomplete="username" placeholder="أدخل اسم المستخدم" />
+          </div>
+          <div class="form-group">
+            <label for="ownerPassInput">كلمة المرور</label>
+            <input type="password" id="ownerPassInput" required autocomplete="current-password" placeholder="أدخل كلمة المرور" />
+          </div>
+          <div id="ownerLoginError" class="error-text"></div>
+          <button type="submit" class="btn-preview" style="width: 100%;">دخول</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Drive-Style Mock Preview Modal -->
+  <div id="previewModal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'previewModal')">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div id="previewTitle" class="modal-title">معاينة الملف</div>
+        <button class="btn-close" onclick="closeModal('previewModal')" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="drive-viewer">
+          <div class="drive-toolbar">
+            <span><strong id="toolbarFileName">ملف محاضرة</strong> • PDF</span>
+            <span>وضع المعاينة التفاعلية</span>
+          </div>
+          <div class="drive-sheet">
+            <div class="sheet-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="8" y1="13" x2="16" y2="13"/>
+                <line x1="8" y1="17" x2="14" y2="17"/>
+              </svg>
+            </div>
+            <h3 id="sheetFileTitle" style="font-size: 1.15rem; color: var(--text-main);">عنوان الملف</h3>
+            <p id="sheetFileDesc" style="font-size: 0.88rem; color: var(--text-muted); max-width: 420px;">
+              هذه معاينة توضيحية لكيفية ظهور مستند Google Drive للطلاب عند الضغط على زر «معاينة» داخل الموقع.
+            </p>
+            <div class="sheet-lines" aria-hidden="true">
+              <div class="skeleton-line" style="width: 85%;"></div>
+              <div class="skeleton-line" style="width: 96%;"></div>
+              <div class="skeleton-line" style="width: 72%;"></div>
+              <div class="skeleton-line" style="width: 90%; background: rgba(225, 173, 1, 0.28);"></div>
+              <div class="skeleton-line" style="width: 64%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="preview-note">معاينة تجريبية آمنة</span>
+        <a id="driveDirectBtn" href="#drive-preview" target="_blank" rel="noopener noreferrer" class="btn-preview">
+          معاينة
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Student Contribution Modal -->
+  <div id="contribModal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'contribModal')">
+    <div class="modal-content small">
+      <div class="modal-header">
+        <div class="modal-title">إضافة مشاركة طلابية</div>
+        <button class="btn-close" onclick="closeModal('contribModal')" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="contribForm" onsubmit="saveContribution(event)">
+          <div class="form-group">
+            <label for="contribTitle">عنوان الملخص / الملف</label>
+            <input type="text" id="contribTitle" required placeholder="مثال: ملخص رياضيات المحاضرة الأولى" />
+          </div>
+          <div class="form-group">
+            <label for="contribAuthor">اسم الطالب</label>
+            <input type="text" id="contribAuthor" required placeholder="اكتب اسمك" />
+          </div>
+          <div class="form-group">
+            <label for="contribNote">ملاحظة أو وصف مختصر</label>
+            <input type="text" id="contribNote" required placeholder="وصف مختصر للملخص أو المحاضرة" />
+          </div>
+          <button type="submit" class="btn-preview" style="width: 100%;">حفظ المشاركة</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <script>
-    (function () {
-      const STORAGE_KEY = "notes_app_items_v1";
-      const defaultNotes = [
+    const OWNER_USER = 'ahmed';
+    const OWNER_PASS = 'ahmed21@100';
+    const DATA_KEY = 'cnc_guide_data_v1';
+    const AUTH_KEY = 'cnc_owner_auth_v1';
+    const CONTRIB_KEY = 'cnc_contributions';
+
+    const DEFAULT_DATA = {
+      semesters: [
         {
-          id: 1,
-          subject: "عام",
-          title: "أهلاً بك",
-          body: "المحتوى يعمل الآن مباشرة داخل المتصفح. يمكنك إضافة ملاحظات جديدة أو البحث والفلترة."
+          id: 'sem1',
+          name: 'الكورس الأول',
+          subjects: [
+            {
+              id: 'cpp',
+              name: 'برمجة ++C',
+              files: [
+                { title: 'الأسبوع الأول والثاني', desc: 'ملف محاضرة • PDF', url: '#drive-preview' },
+                { title: 'الأسبوع الثالث والرابع', desc: 'ملف محاضرة • PDF', url: '#drive-preview' },
+                { title: 'الأسبوع الخامس والسادس', desc: 'ملف محاضرة • PDF', url: '#drive-preview' }
+              ]
+            },
+            {
+              id: 'arabic',
+              name: 'اللغة العربية',
+              files: [{ title: 'ملزمة اللغة العربية', desc: 'ملف محاضرة • PDF', url: '#drive-preview' }]
+            },
+            {
+              id: 'human_rights',
+              name: 'حقوق الإنسان',
+              files: [{ title: 'ملزمة حقوق الإنسان', desc: 'ملف محاضرة • PDF', url: '#drive-preview' }]
+            },
+            {
+              id: 'comp_basics',
+              name: 'أساسيات الحاسوب',
+              files: [{ title: 'ملزمة أساسيات الحاسوب', desc: 'ملف محاضرة • PDF', url: '#drive-preview' }]
+            },
+            {
+              id: 'digital_tech',
+              name: 'الرقمية',
+              files: [{ title: 'ملزمة الرقمية', desc: 'ملف محاضرة • PDF', url: '#drive-preview' }]
+            },
+            {
+              id: 'math',
+              name: 'الرياضيات',
+              files: [{ title: 'ملزمة الرياضيات', desc: 'ملف محاضرة • PDF', url: '#drive-preview' }]
+            },
+            {
+              id: 'ai_principles',
+              name: 'مبادئ الذكاء الاصطناعي',
+              files: [
+                { title: 'الأسبوع الأول', desc: 'ملف محاضرة • PDF', url: '#drive-preview' },
+                { title: 'الأسبوع الثاني', desc: 'ملف محاضرة • PDF', url: '#drive-preview' },
+                { title: 'الأسبوع الثالث', desc: 'ملف محاضرة • PDF', url: '#drive-preview' },
+                { title: 'الأسبوع الرابع', desc: 'ملف محاضرة • PDF', url: '#drive-preview' },
+                { title: 'الأسبوع الخامس', desc: 'ملف محاضرة • PDF', url: '#drive-preview' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'sem2',
+          name: 'الكورس الثاني',
+          subjects: []
         }
-      ];
+      ]
+    };
 
-      function loadNotes() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return defaultNotes.slice();
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) && parsed.length ? parsed : defaultNotes.slice();
-        } catch (e) {
-          return defaultNotes.slice();
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(DATA_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return parsed && Array.isArray(parsed.semesters) ? parsed : structuredClone(DEFAULT_DATA);
+      } catch (err) {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(DATA_KEY, JSON.stringify(DATA));
+      } catch (err) {}
+    }
+
+    const DATA = loadData();
+    let isOwner = sessionStorage.getItem(AUTH_KEY) === '1';
+    let currentSemesterId = null;
+    let currentSubjectId = null;
+
+    const app = document.getElementById('app');
+    const breadcrumb = document.getElementById('breadcrumb');
+
+    function getContributions() {
+      try {
+        return JSON.parse(localStorage.getItem(CONTRIB_KEY) || '[]');
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveContribution(e) {
+      e.preventDefault();
+      const title = document.getElementById('contribTitle').value.trim();
+      const author = document.getElementById('contribAuthor').value.trim();
+      const note = document.getElementById('contribNote').value.trim();
+      if (!title || !author || !note) return;
+
+      const list = getContributions();
+      list.unshift({ id: Date.now(), title, author, note });
+      localStorage.setItem(CONTRIB_KEY, JSON.stringify(list));
+      document.getElementById('contribForm').reset();
+      closeModal('contribModal');
+      render();
+    }
+
+    function deleteContribution(id) {
+      if (!isOwner) return;
+      const list = getContributions().filter((item) => item.id !== id);
+      localStorage.setItem(CONTRIB_KEY, JSON.stringify(list));
+      render();
+    }
+
+    function syncOwnerUI() {
+      document.getElementById('ownerBadge').style.display = isOwner ? 'inline-flex' : 'none';
+      document.getElementById('ownerLogoutBtn').style.display = isOwner ? 'inline-flex' : 'none';
+      document.getElementById('ownerLoginLabel').textContent = isOwner ? 'لوحة المالك' : 'دخول المالك';
+      document.getElementById('ownerPanel').classList.toggle('open', isOwner);
+      if (isOwner) populateOwnerSelects();
+    }
+
+    function handleOwnerButton() {
+      if (isOwner) {
+        document.getElementById('ownerPanel').classList.toggle('open');
+        return;
+      }
+      document.getElementById('ownerLoginError').textContent = '';
+      document.getElementById('ownerLoginForm').reset();
+      document.getElementById('ownerLoginModal').classList.add('open');
+      document.getElementById('ownerUserInput').focus();
+    }
+
+    function submitOwnerLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('ownerUserInput').value.trim();
+      const p = document.getElementById('ownerPassInput').value;
+      if (u === OWNER_USER && p === OWNER_PASS) {
+        isOwner = true;
+        sessionStorage.setItem(AUTH_KEY, '1');
+        closeModal('ownerLoginModal');
+        render();
+      } else {
+        document.getElementById('ownerLoginError').textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة.';
+      }
+    }
+
+    function logoutOwner() {
+      isOwner = false;
+      sessionStorage.removeItem(AUTH_KEY);
+      render();
+    }
+
+    function populateOwnerSelects() {
+      const semSel = document.getElementById('ownerSemesterSelect');
+      const subSel = document.getElementById('ownerSubjectSelect');
+      semSel.innerHTML = DATA.semesters.map((s) => `<option value="${s.id}">${s.name}</option>`).join('');
+      if (currentSemesterId) semSel.value = currentSemesterId;
+
+      const options = [];
+      DATA.semesters.forEach((s) => {
+        s.subjects.forEach((sub) => {
+          options.push(`<option value="${s.id}::${sub.id}">${s.name} — ${sub.name}</option>`);
+        });
+      });
+      subSel.innerHTML = options.join('');
+    }
+
+    function addSubject(e) {
+      e.preventDefault();
+      if (!isOwner) return;
+      const semId = document.getElementById('ownerSemesterSelect').value;
+      const name = document.getElementById('ownerSubjectName').value.trim();
+      if (!name) return;
+      const sem = DATA.semesters.find((s) => s.id === semId);
+      if (!sem) return;
+      sem.subjects.push({ id: 'sub-' + Date.now(), name, files: [] });
+      saveData();
+      document.getElementById('ownerSubjectName').value = '';
+      render();
+    }
+
+    function addFile(e) {
+      e.preventDefault();
+      if (!isOwner) return;
+      const val = document.getElementById('ownerSubjectSelect').value;
+      const title = document.getElementById('ownerFileTitle').value.trim();
+      const desc = document.getElementById('ownerFileDesc').value.trim() || 'ملف محاضرة • PDF';
+      if (!val || !title) return;
+      const [semId, subId] = val.split('::');
+      const sem = DATA.semesters.find((s) => s.id === semId);
+      const sub = sem && sem.subjects.find((item) => item.id === subId);
+      if (!sub) return;
+      sub.files.push({ title, desc, url: '#drive-preview' });
+      saveData();
+      document.getElementById('ownerFileTitle').value = '';
+      document.getElementById('ownerFileDesc').value = '';
+      render();
+    }
+
+    function deleteFile(semId, subId, fileIndex) {
+      if (!isOwner) return;
+      const sem = DATA.semesters.find((s) => s.id === semId);
+      const sub = sem && sem.subjects.find((item) => item.id === subId);
+      if (!sub) return;
+      sub.files.splice(fileIndex, 1);
+      saveData();
+      render();
+    }
+
+    function resetData() {
+      if (!isOwner) return;
+      localStorage.removeItem(DATA_KEY);
+      const fresh = structuredClone(DEFAULT_DATA);
+      DATA.semesters = fresh.semesters;
+      currentSemesterId = null;
+      currentSubjectId = null;
+      render();
+    }
+
+    function goHome() {
+      currentSemesterId = null;
+      currentSubjectId = null;
+      render();
+    }
+
+    function openSemester(semId) {
+      currentSemesterId = semId;
+      currentSubjectId = null;
+      render();
+    }
+
+    function openSubject(semId, subId) {
+      currentSemesterId = semId;
+      currentSubjectId = subId;
+      render();
+    }
+
+    function openPreviewModal(file, subjectName) {
+      document.getElementById('previewTitle').textContent = file.title;
+      document.getElementById('toolbarFileName').textContent = `${subjectName} - ${file.title}`;
+      document.getElementById('sheetFileTitle').textContent = file.title;
+      document.getElementById('sheetFileDesc').textContent = `${subjectName} • ${file.desc}`;
+      document.getElementById('driveDirectBtn').href = file.url || '#drive-preview';
+      document.getElementById('previewModal').classList.add('open');
+    }
+
+    function openContribModal() {
+      document.getElementById('contribModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function renderBreadcrumb() {
+      const parts = [`<button type="button" onclick="goHome()">الرئيسية</button>`];
+      const sem = DATA.semesters.find((s) => s.id === currentSemesterId);
+      if (sem) {
+        parts.push(`<span>/</span><button type="button" onclick="openSemester('${sem.id}')">${sem.name}</button>`);
+        const sub = sem.subjects.find((item) => item.id === currentSubjectId);
+        if (sub) {
+          parts.push(`<span>/</span><span>${sub.name}</span>`);
         }
       }
+      breadcrumb.innerHTML = parts.join('');
+    }
 
-      let notes = loadNotes();
+    function renderContributions() {
+      const list = getContributions();
+      if (!list.length) return '';
+      const cards = list.map((item) => `
+        <div class="file-card">
+          <div class="file-info">
+            <div class="file-icon">📄</div>
+            <div>
+              <div class="file-title">${item.title}</div>
+              <div class="file-desc">بواسطة: ${item.author} — ${item.note}</div>
+            </div>
+          </div>
+          ${isOwner ? `<button class="btn-danger-sm" type="button" onclick="deleteContribution(${item.id})">حذف</button>` : ''}
+        </div>
+      `).join('');
+      return `
+        <section class="contrib-box">
+          <div class="section-title"><span>المشاركات الطلابية</span></div>
+          <div class="files-list">${cards}</div>
+        </section>
+      `;
+    }
 
-      const searchInput = document.getElementById("searchInput");
-      const filterSelect = document.getElementById("filterSelect");
-      const subjectInput = document.getElementById("subjectInput");
-      const titleInput = document.getElementById("titleInput");
-      const bodyInput = document.getElementById("bodyInput");
-      const addBtn = document.getElementById("addBtn");
-      const cardsContainer = document.getElementById("cardsContainer");
+    function render() {
+      syncOwnerUI();
+      renderBreadcrumb();
 
-      function saveNotes() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
-        } catch (e) {}
+      if (!currentSemesterId) {
+        const cards = DATA.semesters.map((sem) => `
+          <div class="folder-card" onclick="openSemester('${sem.id}')">
+            <div class="folder-icon">📁</div>
+            <div>
+              <div class="folder-name">${sem.name}</div>
+              <div class="folder-meta">${sem.subjects.length} مواد دراسية</div>
+            </div>
+          </div>
+        `).join('');
+        app.innerHTML = `
+          <div class="section-title"><span>الكورسات الدراسية</span></div>
+          <div class="grid-folders">${cards}</div>
+          ${renderContributions()}
+        `;
+        return;
       }
 
-      function renderFilter() {
-        const current = filterSelect.value || "الكل";
-        const subjects = Array.from(new Set(notes.map((n) => n.subject || "عام")));
-        filterSelect.innerHTML = '<option value="الكل">كل المواد</option>';
-        subjects.forEach((subj) => {
-          const opt = document.createElement("option");
-          opt.value = subj;
-          opt.textContent = subj;
-          filterSelect.appendChild(opt);
-        });
-        filterSelect.value = subjects.includes(current) ? current : "الكل";
-      }
+      const sem = DATA.semesters.find((s) => s.id === currentSemesterId) || DATA.semesters[0];
 
-      function renderCards() {
-        const q = (searchInput.value || "").trim().toLowerCase();
-        const selected = filterSelect.value;
-
-        const filtered = notes.filter((n) => {
-          const matchSubject = selected === "الكل" || n.subject === selected;
-          const hay = ((n.title || "") + " " + (n.body || "") + " " + (n.subject || "")).toLowerCase();
-          return matchSubject && (!q || hay.includes(q));
-        });
-
-        cardsContainer.innerHTML = "";
-        if (!filtered.length) {
-          cardsContainer.innerHTML = '<div class="empty">لا توجد ملاحظات مطابقة.</div>';
+      if (!currentSubjectId) {
+        if (!sem.subjects.length) {
+          app.innerHTML = `
+            <div class="section-title"><span>${sem.name}</span></div>
+            <div class="empty-state">لا توجد مواد مضافة في هذا الكورس حالياً.</div>
+          `;
           return;
         }
-
-        filtered.forEach((n) => {
-          const card = document.createElement("article");
-          card.className = "card";
-
-          const badge = document.createElement("span");
-          badge.className = "badge";
-          badge.textContent = n.subject || "عام";
-
-          const h3 = document.createElement("h3");
-          h3.textContent = n.title || "بدون عنوان";
-
-          const p = document.createElement("p");
-          p.textContent = n.body || "";
-
-          const del = document.createElement("button");
-          del.type = "button";
-          del.className = "danger";
-          del.textContent = "حذف";
-          del.addEventListener("click", () => {
-            notes = notes.filter((item) => item.id !== n.id);
-            saveNotes();
-            renderFilter();
-            renderCards();
-          });
-
-          card.append(badge, h3, p, del);
-          cardsContainer.appendChild(card);
-        });
+        const cards = sem.subjects.map((sub) => `
+          <div class="folder-card" onclick="openSubject('${sem.id}', '${sub.id}')">
+            <div class="folder-icon">📚</div>
+            <div>
+              <div class="folder-name">${sub.name}</div>
+              <div class="folder-meta">${sub.files.length} ملفات</div>
+            </div>
+          </div>
+        `).join('');
+        app.innerHTML = `
+          <div class="section-title"><span>مواد ${sem.name}</span></div>
+          <div class="grid-folders">${cards}</div>
+        `;
+        return;
       }
 
-      addBtn.addEventListener("click", () => {
-        const title = titleInput.value.trim();
-        const body = bodyInput.value.trim();
-        const subject = subjectInput.value.trim() || "عام";
-        if (!title && !body) return;
+      const sub = sem.subjects.find((item) => item.id === currentSubjectId);
+      if (!sub || !sub.files.length) {
+        app.innerHTML = `
+          <div class="section-title"><span>${sub ? sub.name : 'المادة'}</span></div>
+          <div class="empty-state">لا توجد ملفات مضافة لهذه المادة حالياً.</div>
+        `;
+        return;
+      }
 
-        notes.unshift({
-          id: Date.now(),
-          subject,
-          title: title || "ملاحظة",
-          body
-        });
-        saveNotes();
-        titleInput.value = "";
-        bodyInput.value = "";
-        renderFilter();
-        renderCards();
-      });
+      const rows = sub.files.map((file, idx) => `
+        <div class="file-card">
+          <div class="file-info">
+            <div class="file-icon">📑</div>
+            <div>
+              <div class="file-title">${file.title}</div>
+              <div class="file-desc">${file.desc}</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-preview" type="button" onclick='openPreviewModal(${JSON.stringify(file)}, ${JSON.stringify(sub.name)})'>
+              معاينة
+            </button>
+            ${isOwner ? `<button class="btn-danger-sm" type="button" onclick="deleteFile('${sem.id}', '${sub.id}', ${idx})">حذف</button>` : ''}
+          </div>
+        </div>
+      `).join('');
 
-      searchInput.addEventListener("input", renderCards);
-      filterSelect.addEventListener("change", renderCards);
+      app.innerHTML = `
+        <div class="section-title"><span>${sub.name}</span></div>
+        <div class="files-list">${rows}</div>
+      `;
+    }
 
-      renderFilter();
-      renderCards();
-    })();
+    render();
   </script>
 </body>
 </html>

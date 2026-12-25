@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل الطالب من CNC</title>
+<meta name="claude:search" content="دليل الطالب من CNC: موقع عربي للمحاضرات والملازم الدراسية. يتصفح الزائر الكورسات والمواد كمجلدات ويعاين الملفات على Drive. تصميم داكن بلون خردلي.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0e0e;--surface:#181818;--card:#1f1f1f;--hover:#292929;--border:#2e2e2e;--mustard:#e1ad01;--soft:rgba(225,173,1,.12);--text:#f5f5f5;--muted:#a3a3a3}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Cairo,system-ui,sans-serif}
+body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.brand{display:flex;gap:10px;align-items:center;cursor:pointer}
+.logo{background:#000;border:1px solid var(--mustard);border-radius:10px;padding:8px 6px;display:flex}
+.brand b{color:var(--mustard);font-size:1.1rem;display:block}
+small,.muted{color:var(--muted);font-size:.8rem}
+main{flex:1;width:100%;max-width:1100px;margin:auto;padding:22px 16px 50px}
+.btn{background:var(--mustard);color:#0e0e0e;border:0;border-radius:10px;padding:9px 18px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.ghost{background:var(--soft);color:var(--mustard);border:1px solid var(--mustard)}
+.danger{background:transparent;color:#fca5a5;border:1px solid #ef4444}
+#crumb{margin-bottom:20px;display:flex;gap:8px;flex-wrap:wrap}
+#crumb button{background:none;border:0;color:var(--mustard);font-weight:700;cursor:pointer}
+h2{font-size:1.2rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--text)}
+.folder{cursor:pointer;justify-content:flex-start}
+.card:hover{border-color:var(--mustard);background:var(--hover)}
+.list{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+form.box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+input,select{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;width:100%}
+footer{background:var(--surface);border-top:1px solid var(--border);padding:18px;text-align:center}
+footer div:first-child{color:var(--mustard);font-weight:700;font-size:.9rem;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" onclick="go()">
+    <div class="logo"><svg viewBox="0 0 180 70" width="46" height="24"><g fill="#E1AD01"><path d="M10 20L25 5H55V17H30L22 25V45L30 53H55V65H25L10 50Z"/><path d="M68 5H82L106 43V5H118V65H104L80 27V65H68Z"/><path d="M130 20L145 5H175V17H150L142 25V45L150 53H175V65H145L130 50Z"/></g></svg></div>
+    <div><b>دليل الطالب من CNC</b><small>المحاضرات والملازم الدراسية</small></div>
+  </div>
+  <div class="actions">
+    <button class="btn ghost" id="snd" type="button" aria-label="تشغيل أو إطفاء صوت النقر"></button>
+    <button class="btn ghost" id="ownerBtn" onclick="owner()"></button>
+    <button class="btn ghost" onclick="go('contrib')">+ مشاركة</button>
+  </div>
+</header>
+<main><div id="crumb"></div><div id="app"></div></main>
+<footer>
+  <div>جامعة الفرات الأوسط التقنية - النجف | كلية البوليتكنك | قسم هندسة تقنيات البرمجيات والذكاء الاصطناعي</div>
+  <small dir="ltr">Design by Ahmed Musafir<br>with Habib Muthaher and Ali Kareem</small>
+</footer>
+<script>
+const OWNER_USER='ahmed', OWNER_PASS='ahmed21@100';
+const KEY='cnc_guide_data_v2', CKEY='cnc_contributions', AUTH='cnc_owner_auth_v1';
+const F=id=>'https://drive.google.com/file/d/'+id+'/view';
+const D=id=>'https://drive.google.com/drive/folders/'+id;
+const sub=(name,folder,files)=>({name,folder:D(folder),files:files.map(([title,id])=>({title,url:F(id)}))});
+const DEFAULT=[
+ {name:'الكورس الأول',subjects:[
+  sub('برمجة ++C','1emkIOZwnbFZVa8er1vJrEAlC3nZFpp9u',[
+   ['محاضرة 1 و2','1mXIOvwnhZgLeD2h_qEDg3ulhKR_GivRT'],
+   ['محاضرة 3 و4','1cTrgxr2FnoLCdapd0U7EOhLhGGThADdG'],
+   ['محاضرة 5 و6','1bT_01Xxr6Ua7AgMrcuiat-eWBTs5ptGS'],
+   ['محاضرة 7 و8','1FYMXTVAwPv6wnrcQjMIk53FWKK9LjHiP'],
+   ['محاضرة 9 و10','1aBIYH-rL1Ha67JLUh9P-U6ivOKujYSCx'],
+   ['محاضرة 11 و12','158mkLT0M5Zcu2RCsRN5ywAtBh1YiacUB'],
+   ['محاضرة 13','1b9WwjI9x1LHIxGSAPCYyPyRPoY5WylX2'],
+   ['محاضرة 14 و15','1R49dPxIKVuMuHxWyEYS83iHHw-I1A9Qq']]),
+  sub('اللغة العربية','1PLf4Gti-WdLPrrH11NvKIy3_rZEgkt0j',[['ملزمة الإملاء','13sQhR2IK_01PG8rCn8GI0iYJhCGeRq64']]),
+  sub('حقوق الإنسان','1ENYe8DSQsx1P062uujemF6BQMa2m585e',[['محاضرات حقوق الإنسان','1RSKpM4dxHxE90epcz6g3md6gK11F8QcB']]),
+  sub('أساسيات الحاسوب','1Awyclw-NjAK4Ib7_ClaplVPB68cR-i1k',[['الحقيبة العلمية: أساسيات الحاسوب والشبكات','11CbA_u-gd9FcsbOJWuwSqBATlnfTYYO2']]),
+  sub('الرقمية','19NN-vAsttFoNhsBooC0y0Jpg1yIy87pY',[['Digital Logic','1FlxRh4nGQEw75JMuSMn01HjKKDFiOTSN']]),
+  sub('الرياضيات','1CLUFv1BRQ1CNDX_7j_3dJp48Oj4PPbdY',[['الرياضيات والتحليل العددي','1WguXqVCudrmEdzM0UiuKgYPJm-lv1QlF']]),
+  sub('مبادئ الذكاء الاصطناعي','118kj7ndWcqzk6Wv_ZhNdSHCZp_JkNFCx',[
+   ['الأسبوع الأول','1bZ3llrv-tlqxskVXggc7aT8Br0TPSBV4'],['الأسبوع الثاني','1MhcmpVefGtEGHBPvCzFPwemgf1Tl7nSg'],
+   ['الأسبوع الثالث','1w6oJ0v48UZ9az5fRELP-kJtSl_XUhsHG'],['الأسبوع الرابع','1dii4i99KXMapKXBsDD4_F7_bI4gvQZ8K'],
+   ['الأسبوع الخامس','1ap9LRv6XwKQgJXZhGCZUB-KBSzH09IR7']])
+ ]},
+ {name:'الكورس الثاني',subjects:[]}
+];
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let data=read(KEY,structuredClone(DEFAULT)), isOwner=false;
+try{isOwner=sessionStorage.getItem(AUTH)==='1'}catch(e){}
+/* إضافة الملفات الجديدة إلى البيانات المحفوظة سابقاً */
+DEFAULT.forEach((c,i)=>c.subjects.forEach(s=>{const t=data[i]&&data[i].subjects.find(x=>x.name===s.name);if(t)s.files.forEach(f=>{if(!t.files.some(g=>g.url===f.url))t.files.push({...f})})}));
+/* تغيير العناوين المحفوظة سابقاً في المتصفح */
+data.forEach(c=>c.subjects.forEach(x=>x.files.forEach(f=>f.title=f.title.replace(/^(?:الأسبوع|محاضرة) (\d+ و\d+):.*$/,'محاضرة $1'))));
+let view=null, si=null, ji=null;
+const $=id=>document.getElementById(id);
+function go(v=null,s=null,j=null){view=v;si=s;ji=j;render()}
+function owner(){
+  if(isOwner){isOwner=false;try{sessionStorage.removeItem(AUTH)}catch(e){}return go()}
+  go('login');
+}
+function login(e){
+  e.preventDefault();
+  if($('u').value.trim()===OWNER_USER&&$('p').value===OWNER_PASS){isOwner=true;try{sessionStorage.setItem(AUTH,'1')}catch(e){}go()}
+  else $('err').textContent='اسم المستخدم أو كلمة المرور غير صحيحة.';
+}
+function addSubject(e){e.preventDefault();data[si].subjects.push({name:$('n').value.trim(),files:[]});write(KEY,data);render()}
+function addFile(e){e.preventDefault();data[si].subjects[ji].files.push({title:$('t').value.trim(),url:$('l').value.trim()});write(KEY,data);render()}
+function delFile(i){data[si].subjects[ji].files.splice(i,1);write(KEY,data);render()}
+function addContrib(e){
+  e.preventDefault();
+  const list=read(CKEY,[]);
+  list.unshift({id:Date.now(),title:$('ct').value,author:$('ca').value,note:$('cn').value});
+  write(CKEY,list);go();
+}
+function delContrib(id){write(CKEY,read(CKEY,[]).filter(c=>c.id!==id));render()}
+function render(){
+  $('ownerBtn').textContent=isOwner?'خروج المالك':'🔐 دخول المالك';
+  let c='<button onclick="go()">الرئيسية</button>';
+  if(si!==null)c+=`/ <button onclick="go(null,${si})">${esc(data[si].name)}</button>`;
+  $('crumb').innerHTML=c;
+  let h='';
+  if(view==='login')h=`<form class="box" onsubmit="login(event)"><h2>دخول المالك</h2><input id="u" required placeholder="اسم المستخدم"><input id="p" type="password" required placeholder="كلمة المرور"><small id="err"></small><button class="btn">دخول</button></form>`;
+  else if(view==='contrib')h=`<form class="box" onsubmit="addContrib(event)"><h2>إضافة مشاركة</h2><input id="ct" required placeholder="عنوان الملخص"><input id="ca" required placeholder="اسم الطالب"><input id="cn" required placeholder="وصف مختصر"><button class="btn">حفظ</button></form>`;
+  else if(si===null){
+    h='<h2>الكورسات الدراسية</h2><div class="grid">'+data.map((s,i)=>`<div class="card folder" onclick="go(null,${i})">📁 <div><b>${esc(s.name)}</b><br><small>${s.subjects.length} مواد</small></div></div>`).join('')+'</div>';
+    const list=read(CKEY,[]);
+    if(list.length)h+='<h2 style="margin-top:28px">المشاركات الطلابية</h2><div class="list">'+list.map(x=>`<div class="card"><div><b>${esc(x.title)}</b><br><small>${esc(x.author)} — ${esc(x.note)}</small></div>${isOwner?`<button class="btn danger" onclick="delContrib(${x.id})">حذف</button>`:''}</div>`).join('')+'</div>';
+  } else if(ji===null){
+    const s=data[si];
+    h=`<h2>مواد ${esc(s.name)}</h2>`;
+    if(isOwner)h+=`<form class="box" onsubmit="addSubject(event)"><input id="n" required placeholder="اسم مادة جديدة"><button class="btn">إضافة مادة</button></form>`;
+    h+=s.subjects.length?'<div class="grid">'+s.subjects.map((x,j)=>`<div class="card folder" onclick="go(null,${si},${j})">📚 <div><b>${esc(x.name)}</b><br><small>${x.files.length} ملفات</small></div></div>`).join('')+'</div>':'<p class="muted">لا توجد مواد مضافة حالياً.</p>';
+  } else {
+    const x=data[si].subjects[ji];
+    h=`<h2>${esc(x.name)}</h2><div class="list">`+x.files.map((f,i)=>`<div class="card"><b>📑 ${esc(f.title)}</b><div class="actions"><a class="btn" href="${esc(f.url)}" target="_blank" rel="noopener">معاينة</a>${isOwner?`<button class="btn danger" onclick="delFile(${i})">حذف</button>`:''}</div></div>`).join('')+'</div>';
+    if(x.folder)h+=`<a class="btn ghost" href="${x.folder}" target="_blank" rel="noopener">📂 كل ملفات المادة على Drive</a>`;
+    if(isOwner)h+=`<form class="box" style="margin-top:16px" onsubmit="addFile(event)"><input id="t" required placeholder="عنوان الملف"><input id="l" type="url" pattern="https://.*" required placeholder="رابط Google Drive"><button class="btn">إضافة ملف</button></form>`;
+  }
+  $('app').innerHTML=h;
+}
+/* صوت النقر */
+let soundOn=true, ac;
+try{soundOn=localStorage.getItem('cnc_sound')!=='off'}catch(e){}
+function beep(){
+  if(!soundOn)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+    o.frequency.value=700;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.08);
+    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.08);
+  }catch(e){}
+}
+const label=()=>$('snd').textContent=soundOn?'🔊':'🔇';
+$('snd').onclick=()=>{soundOn=!soundOn;try{localStorage.setItem('cnc_sound',soundOn?'on':'off')}catch(e){}label()};
+document.addEventListener('click',e=>{if(e.target.closest('button,a,.folder,.brand'))beep()},true);
+label();
+render();
+</script>
+</body>
+</html>

@@ -17,6 +17,8 @@
       --mustard: #e1ad01;
       --mustard-hover: #f2be1a;
       --mustard-soft: rgba(225, 173, 1, 0.12);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
       --text-main: #f5f5f5;
       --text-muted: #a3a3a3;
       --radius: 14px;
@@ -44,6 +46,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -76,6 +80,13 @@
       color: var(--text-muted);
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .nav-btn {
       background: var(--mustard-soft);
       color: var(--mustard);
@@ -91,6 +102,16 @@
     .nav-btn:hover {
       background: var(--mustard);
       color: #0e0e0e;
+    }
+
+    .admin-badge {
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
 
     main {
@@ -236,6 +257,13 @@
       color: var(--text-muted);
     }
 
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     .btn-preview {
       background: var(--mustard);
       color: #0e0e0e;
@@ -255,6 +283,23 @@
 
     .btn-preview:hover {
       background: var(--mustard-hover);
+    }
+
+    .btn-delete {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-delete:hover {
+      background: var(--danger);
+      color: #ffffff;
     }
 
     .contrib-box {
@@ -377,6 +422,13 @@
       font-size: 0.92rem;
     }
 
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      min-height: 20px;
+    }
+
     footer {
       background: var(--bg-surface);
       border-top: 1px solid var(--border);
@@ -404,6 +456,7 @@
         flex-direction: column;
         align-items: flex-start;
       }
+      .card-actions,
       .btn-preview {
         width: 100%;
         justify-content: center;
@@ -429,7 +482,11 @@
         <div class="brand-sub">المحاضرات والملازم الدراسية</div>
       </div>
     </div>
-    <button class="nav-btn" onclick="openContribModal()">+ إضافة مشاركة</button>
+    <div class="header-actions">
+      <span id="adminBadge" class="admin-badge" style="display: none;">وضع المالك مفعّل</span>
+      <button id="adminBtn" class="nav-btn" onclick="handleAdminButton()">دخول المالك</button>
+      <button class="nav-btn" onclick="openContribModal()">+ إضافة مشاركة</button>
+    </div>
   </header>
 
   <main>
@@ -490,7 +547,38 @@
     </div>
   </div>
 
+  <div id="adminModal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'adminModal')">
+    <div class="modal-content small">
+      <div class="modal-header">
+        <div class="modal-title">تسجيل دخول المالك</div>
+        <button class="btn-close" onclick="closeModal('adminModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="adminForm" onsubmit="loginOwner(event)">
+          <div class="form-group">
+            <label>اسم المستخدم</label>
+            <input type="text" id="adminUsername" required autocomplete="username" placeholder="أدخل اسم المستخدم" />
+          </div>
+          <div class="form-group">
+            <label>كلمة المرور</label>
+            <input type="password" id="adminPassword" required autocomplete="current-password" placeholder="أدخل كلمة المرور" />
+          </div>
+          <div id="adminError" class="error-msg"></div>
+          <button type="submit" class="btn-preview" style="width: 100%; justify-content: center;">دخول</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <script>
+    // غيّر اسم المستخدم وكلمة المرور الخاصة بالمالك قبل الرفع
+    const OWNER_CREDENTIALS = {
+      username: 'cnc_owner',
+      password: 'ChangeMe@2026'
+    };
+
+    const ADMIN_SESSION_KEY = 'cnc_owner_logged_in';
+
     const DATA = {
       semesters: [
         {
@@ -622,188 +710,3 @@
         {
           id: 'sem2',
           name: 'الكورس الثاني',
-          subjects: []
-        }
-      ]
-    };
-
-    const app = document.getElementById('app');
-    const breadcrumb = document.getElementById('breadcrumb');
-
-    function getContributions() {
-      try {
-        return JSON.parse(localStorage.getItem('cnc_contributions') || '[]');
-      } catch {
-        return [];
-      }
-    }
-
-    function saveContribution(e) {
-      e.preventDefault();
-      const title = document.getElementById('contribTitle').value.trim();
-      const author = document.getElementById('contribAuthor').value.trim();
-      const url = document.getElementById('contribUrl').value.trim();
-      const list = getContributions();
-      list.unshift({ title, author, url });
-      localStorage.setItem('cnc_contributions', JSON.stringify(list));
-      document.getElementById('contribForm').reset();
-      closeModal('contribModal');
-      goHome();
-    }
-
-    function renderFolderIcon() {
-      return `
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
-        </svg>
-      `;
-    }
-
-    function renderFileIcon() {
-      return `
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-          <polyline points="14 2 14 8 20 8"/>
-        </svg>
-      `;
-    }
-
-    function renderFileCard(file) {
-      const safeTitle = file.title.replace(/'/g, "\\'");
-      const safeUrl = file.url;
-      const safePreview = file.preview || file.url.replace('/view', '/preview');
-      return `
-        <div class="file-card">
-          <div class="file-info">
-            <div class="file-icon">${renderFileIcon()}</div>
-            <div>
-              <div class="file-title">${file.title}</div>
-              <div class="file-desc">${file.desc || 'ملف Google Drive'}</div>
-            </div>
-          </div>
-          <button class="btn-preview" onclick="openPreview('${safeTitle}', '${safePreview}', '${safeUrl}')">
-            معاينة
-          </button>
-        </div>
-      `;
-    }
-
-    function renderEmptyState(text) {
-      return `<div class="empty-state">${text}</div>`;
-    }
-
-    function goHome() {
-      breadcrumb.innerHTML = `<span>الرئيسية</span>`;
-      const contribs = getContributions();
-
-      app.innerHTML = `
-        <div class="section-title">المجلدات الدراسية</div>
-        <div class="grid-folders">
-          ${DATA.semesters.map(sem => `
-            <div class="folder-card" onclick="openSemester('${sem.id}')">
-              <div class="folder-icon">${renderFolderIcon()}</div>
-              <div>
-                <div class="folder-name">${sem.name}</div>
-                <div class="folder-meta">${sem.subjects.length ? sem.subjects.length + ' مواد' : 'قريباً'}</div>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-
-        <div class="contrib-box">
-          <div class="section-title">
-            <span>مشاركات الطلاب</span>
-          </div>
-          <div class="files-list">
-            ${contribs.length
-              ? contribs.map(c => renderFileCard({
-                  title: c.title,
-                  desc: 'مشاركة الطالب: ' + c.author,
-                  url: c.url,
-                  preview: c.url.includes('/file/d/') ? c.url.replace(/\/view.*$/, '/preview') : c.url
-                })).join('')
-              : renderEmptyState('لا توجد مشاركات طلابية مضافة حالياً. اضغط «إضافة مشاركة» بالاعلى للمساهمة.')
-            }
-          </div>
-        </div>
-      `;
-    }
-
-    function openSemester(semId) {
-      const sem = DATA.semesters.find(s => s.id === semId);
-      if (!sem) return;
-
-      breadcrumb.innerHTML = `
-        <button onclick="goHome()">الرئيسية</button>
-        <span>/</span>
-        <span>${sem.name}</span>
-      `;
-
-      app.innerHTML = `
-        <div class="section-title">${sem.name}</div>
-        ${sem.subjects.length ? `
-          <div class="grid-folders">
-            ${sem.subjects.map(sub => `
-              <div class="folder-card" onclick="openSubject('${sem.id}', '${sub.id}')">
-                <div class="folder-icon">${renderFolderIcon()}</div>
-                <div>
-                  <div class="folder-name">${sub.name}</div>
-                  <div class="folder-meta">${sub.files.length ? sub.files.length + ' ملفات' : 'لا توجد ملفات بعد'}</div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        ` : renderEmptyState('سيتم إضافة مواد الكورس الثاني قريباً.')}
-      `;
-    }
-
-    function openSubject(semId, subId) {
-      const sem = DATA.semesters.find(s => s.id === semId);
-      const sub = sem?.subjects.find(s => s.id === subId);
-      if (!sub) return;
-
-      breadcrumb.innerHTML = `
-        <button onclick="goHome()">الرئيسية</button>
-        <span>/</span>
-        <button onclick="openSemester('${sem.id}')">${sem.name}</button>
-        <span>/</span>
-        <span>${sub.name}</span>
-      `;
-
-      app.innerHTML = `
-        <div class="section-title">${sub.name}</div>
-        <div class="files-list">
-          ${sub.files.length
-            ? sub.files.map(renderFileCard).join('')
-            : renderEmptyState('لم تتم إضافة ملفات لهذه المادة بعد.')
-          }
-        </div>
-      `;
-    }
-
-    function openPreview(title, previewUrl, directUrl) {
-      document.getElementById('previewTitle').textContent = title;
-      document.getElementById('previewFrame').src = previewUrl;
-      document.getElementById('driveDirectBtn').href = directUrl;
-      document.getElementById('previewModal').classList.add('open');
-    }
-
-    function openContribModal() {
-      document.getElementById('contribModal').classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-      if (id === 'previewModal') {
-        document.getElementById('previewFrame').src = '';
-      }
-    }
-
-    function closeModalOnBackdrop(e, id) {
-      if (e.target.id === id) closeModal(id);
-    }
-
-    goHome();
-  </script>
-</body>
-</html>

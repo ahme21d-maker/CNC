@@ -3,83 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; frame-src https://drive.google.com https://docs.google.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>دليل الطالب من CNC</title>
-<meta name="claude:search" content="دليل الطالب من CNC: موقع عربي للمحاضرات والملازم الدراسية. يتصفح الزائر الكورسات والمواد كمجلدات، ويعاين الملفات على Drive، ويجد مجلداً للمشاركات الطلابية. تصميم داكن بلون خردلي.">
+<meta name="claude:search" content="دليل الطالب من CNC: موقع عربي للمحاضرات والملازم الدراسية. أقسام تنفتح في مكانها (الكورسات والمواد)، وبحث في قسم جانبي، ومعاينة الملزمة داخل الصفحة مع زر تنزيل من Drive، وقسم للمساهمات الطلابية. تصميم داكن بلون خردلي.">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0e0e0e;--surface:#181818;--card:#1f1f1f;--hover:#292929;--border:#2e2e2e;--mustard:#e1ad01;--soft:rgba(225,173,1,.12);--text:#f5f5f5;--muted:#a3a3a3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:Cairo,system-ui,sans-serif}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
 button{font:inherit;color:inherit}
-.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
-header{background:var(--surface);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
-.brand{display:flex;gap:10px;align-items:center;cursor:pointer;background:none;border:0;text-align:right}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+.brand{display:flex;gap:10px;align-items:center;background:none;border:0;text-align:right;cursor:pointer}
 .logo{background:#000;border:1px solid var(--mustard);border-radius:10px;padding:8px 6px;display:flex}
-.brand b{color:var(--mustard);font-size:1.05rem;display:block;line-height:1.3}
+.brand b{color:var(--mustard);font-size:1.1rem;display:block}
 small,.muted{color:var(--muted);font-size:.8rem}
-main{flex:1;width:100%;max-width:1060px;margin:auto;padding:22px 16px 50px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--mustard);color:#0e0e0e;border:1px solid var(--mustard);border-radius:10px;padding:9px 18px;font-weight:700;cursor:pointer;text-decoration:none}
-.btn .ic{width:17px;height:17px}
+main{flex:1;width:100%;max-width:900px;margin:auto;padding:22px 16px 50px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--mustard);color:#0e0e0e;border:1px solid var(--mustard);border-radius:10px;padding:8px 16px;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.96)}
 .ghost{background:var(--soft);color:var(--mustard)}
-.ghost:hover{background:var(--soft)}
-.danger{background:transparent;color:#e59a9a;border-color:#6b2f2f;padding:6px 12px;font-weight:600}
-.icon-btn{padding:8px 10px}
-#crumb{margin-bottom:18px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:var(--muted)}
-#crumb button{background:none;border:0;color:var(--mustard);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
-#crumb .ic{width:14px;height:14px}
-h2{font-size:1.2rem;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--text)}
-button.folder{justify-content:flex-start;cursor:pointer;width:100%;text-align:right}
-.folder:hover,.card:hover{border-color:var(--mustard);background:var(--hover)}
-.tile{font-size:1.3rem;line-height:1;display:flex;align-items:center;flex:none}
-.row{display:flex;align-items:center;gap:12px}
-.list{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-form.box{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
-input{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:5px;padding:10px;width:100%}
-input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--mustard);outline-offset:2px}
-#cerr{color:#e59a9a;min-height:1em}
+h2{font-size:1.2rem;margin-bottom:14px}
+.list{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+button.card{width:100%;text-align:right;cursor:pointer;justify-content:flex-start}
+.card:hover{border-color:var(--mustard);background:var(--hover)}
+/* الأقسام المنسدلة */
+details{background:var(--card);border:1px solid var(--border);border-radius:14px}
+details[open]{border-color:var(--mustard)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"‹";margin-inline-start:auto;font-size:1.5rem;color:var(--mustard);transition:transform .25s}
+details[open]>summary::after{transform:rotate(-90deg)}
+summary:hover{background:var(--hover);border-radius:14px}
+summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--mustard);outline-offset:2px}
+.em{font-size:1.5rem;line-height:1;width:1.7em;text-align:center;flex:none}
+.em .o{display:none}
+details[open]>summary .em .c{display:none}
+details[open]>summary .em .o{display:inline-block}
+body.live .em span{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.3) rotate(-25deg)}55%{transform:scale(1.4) rotate(10deg)}100%{transform:none}}
+.panel{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+details[open]>.panel{animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+details details{background:var(--bg)}
+.frow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:10px}
+.fname{font-weight:600}
+/* القسم الجانبي */
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(360px,90vw);background:var(--surface);border-inline-end:1px solid var(--border);z-index:41;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 16px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .28s ease,visibility .28s}
+body.sideopen #ov{opacity:1;visibility:visible}
+body.sideopen #side{transform:none;visibility:visible}
+.shead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+input{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;width:100%;margin-bottom:12px}
+#res .card{padding:12px}
+/* المعاينة */
+#modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 10px 10px}
+#modal[hidden]{display:none}
+.mbox{background:var(--surface);border:1px solid var(--border);border-radius:14px;width:100%;max-width:900px;height:100%;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--border)}
+.mhead b{flex:1;min-width:140px}
+#mf{flex:1;width:100%;border:0;background:#fff}
+.mnote{padding:8px 14px;text-align:center}
 footer{background:var(--surface);border-top:1px solid var(--border);padding:18px;text-align:center}
 footer div:first-child{color:var(--mustard);font-weight:700;font-size:.9rem;margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
-<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></symbol>
-<symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
-<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
-<symbol id="i-people" viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5.5a3 3 0 0 1 0 5.5M17 14a6 6 0 0 1 4 6"/></symbol>
-<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="i-on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6"/></symbol>
-<symbol id="i-off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l4 6M21 9l-4 6"/></symbol>
-<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></symbol>
-<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
-</defs></svg>
 <header>
-  <button class="brand" data-v="" type="button">
+  <button class="brand" type="button" data-top>
     <span class="logo"><svg viewBox="0 0 180 70" width="46" height="24" aria-hidden="true"><g fill="#E1AD01"><path d="M10 20L25 5H55V17H30L22 25V45L30 53H55V65H25L10 50Z"/><path d="M68 5H82L106 43V5H118V65H104L80 27V65H68Z"/><path d="M130 20L145 5H175V17H150L142 25V45L150 53H175V65H145L130 50Z"/></g></svg></span>
     <span><b>دليل الطالب من CNC</b><small>المحاضرات والملازم الدراسية</small></span>
   </button>
   <div class="actions">
-    <button class="btn ghost icon-btn" id="snd" type="button" aria-label="تشغيل أو إطفاء صوت النقر"></button>
+    <button class="btn ghost" type="button" data-side aria-label="فتح البحث">🔍 بحث</button>
+    <button class="btn ghost" id="snd" type="button" aria-label="تشغيل أو إطفاء صوت النقر"></button>
     <a class="btn ghost" href="https://wa.me/9647772840326" target="_blank" rel="noopener noreferrer">+ مساهمة</a>
   </div>
 </header>
-<main><div id="crumb"></div><div id="app"></div></main>
+<div id="ov" data-sideclose></div>
+<aside id="side" aria-label="البحث">
+  <div class="shead"><h2 style="margin:0">البحث</h2><button class="btn ghost" type="button" data-sideclose aria-label="إغلاق البحث">✕</button></div>
+  <input id="q" type="search" placeholder="ابحث عن مادة أو محاضرة" autocomplete="off" maxlength="60">
+  <div id="res" class="list"></div>
+</aside>
+<main><h2>الكورسات الدراسية</h2><div id="app" class="list"></div></main>
+<div id="modal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <div class="mhead"><b id="mt"></b>
+      <div class="actions">
+        <a id="md" class="btn" href="#" target="_blank" rel="noopener noreferrer">⬇ تنزيل</a>
+        <a id="mo" class="btn ghost" href="#" target="_blank" rel="noopener noreferrer">فتح في Drive</a>
+        <button id="mc" class="btn ghost" type="button" data-close aria-label="إغلاق المعاينة">✕</button>
+      </div>
+    </div>
+    <iframe id="mf" title="معاينة الملف" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+    <small class="mnote">إذا لم تظهر المعاينة فاستخدم زر "فتح في Drive" أو "تنزيل".</small>
+  </div>
+</div>
 <footer>
   <div>جامعة الفرات الأوسط التقنية - النجف | كلية البوليتكنك | قسم هندسة تقنيات البرمجيات والذكاء الاصطناعي</div>
   <small dir="ltr">Design by Ahmed Musafir<br>with Habib Muthaher and Ali Kareem</small>
 </footer>
 <script>
 'use strict';
-const CKEY='cnc_contributions';
 const F=id=>'https://drive.google.com/file/d/'+id+'/view';
 const D=id=>'https://drive.google.com/drive/folders/'+id;
 const sub=(name,folder,files)=>({name,folder:D(folder),files:files.map(([title,id])=>({title,url:F(id)}))});
@@ -106,9 +136,10 @@ const DATA=[
  ]},
  {name:'الكورس الثاني',subjects:[]}
 ];
-const FIXED=[{title:'الطالب حبيب مظاهر',note:'مشاركة الطالب حبيب مظاهر على Drive',url:'https://drive.google.com/drive/folders/17sDNDZ1KFGqAcnwJk9sOzPrv6AIzNn2s'}];
+const FIXED=[{title:'الطالب حبيب مظاهر',url:'https://drive.google.com/drive/folders/17sDNDZ1KFGqAcnwJk9sOzPrv6AIzNn2s'}];
+const WA='https://wa.me/9647772840326';
 
-/* ===== أمان: تنظيف النصوص والروابط ===== */
+/* ===== أمان ===== */
 const esc=s=>String(s==null?'':s).replace(/[&<>"'`]/g,c=>'&#'+c.charCodeAt(0)+';');
 const HOSTS=['drive.google.com','docs.google.com'];
 function safeUrl(u){
@@ -116,82 +147,91 @@ function safeUrl(u){
     if(x.protocol==='https:'&&!x.username&&!x.password&&HOSTS.includes(x.hostname))return x.href}catch(e){}
   return '';
 }
-const clip=(s,n)=>String(s==null?'':s).trim().slice(0,n);
-function readContribs(){
-  try{
-    const a=JSON.parse(localStorage.getItem(CKEY));
-    if(!Array.isArray(a))return [];
-    return a.slice(0,200).filter(x=>x&&typeof x==='object').map(x=>({
-      id:Number(x.id)||0,title:clip(x.title,120),author:clip(x.author,80),note:clip(x.note,160),url:safeUrl(x.url)
-    })).filter(x=>x.title);
-  }catch(e){return []}
+const gid=(u,re)=>{const m=re.exec(u);return m?m[1]:''};
+const fileId=u=>gid(u,/\/file\/d\/([\w-]+)/), folderId=u=>gid(u,/\/folders\/([\w-]+)/);
+function previewSrc(u){
+  const f=fileId(u);if(f)return 'https://drive.google.com/file/d/'+f+'/preview';
+  const d=folderId(u);return d?'https://drive.google.com/embeddedfolderview?id='+d+'#list':'';
 }
-const writeContribs=l=>{try{localStorage.setItem(CKEY,JSON.stringify(l))}catch(e){}};
+function dlUrl(u){const f=fileId(u);return f?'https://drive.google.com/uc?export=download&id='+f:''}
 
-/* ===== الواجهة ===== */
-const EM={folder:'📁',book:'📚',file:'📑',people:'🎓',pen:'📝',on:'🔊',off:'🔇',plus:'+ ',back:'/'};const I=n=>EM[n]||'';
+/* ===== سجل الملفات للمعاينة ===== */
+const ITEMS=[];
+const reg=(title,url)=>ITEMS.push({title,url:safeUrl(url)})-1;
+DATA.forEach(c=>c.subjects.forEach(s=>s.files.forEach(f=>{f.i=reg(f.title,f.url)})));
+FIXED.forEach(x=>{x.i=reg(x.title,x.url)});
+
+/* ===== العرض ===== */
 const $=id=>document.getElementById(id);
-let view=null,si=null,ji=null;
-function go(v=null,s=null,j=null){view=(v==='contrib'||v==='contribList')?'contribs':(v||null);si=s;ji=j;render();window.scrollTo(0,0)}
-const folder=(icon,title,count,attrs)=>`<button type="button" class="card folder" ${attrs}><span class="tile">${I(icon)}</span><span><b>${esc(title)}</b><br><small>${esc(count)}</small></span></button>`;
-const crumbBtn=(t,attrs)=>`<button type="button" ${attrs}>${esc(t)}</button>`;
-const link=(url,label)=>`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${I('ext')}${label}</a>`;
-
+const sec=(id,c,o,title,count,body)=>`<details id="${id}"><summary><span class="em"><span class="c">${c}</span><span class="o">${o}</span></span><span><b>${esc(title)}</b><br><small>${esc(count)}</small></span></summary><div class="panel">${body}</div></details>`;
+function fileRow(f){
+  const u=ITEMS[f.i].url, dl=dlUrl(u);
+  return `<div class="frow"><span class="fname">📑 ${esc(f.title)}</span><div class="actions"><button type="button" class="btn" data-prev="${f.i}">معاينة</button>${dl?`<a class="btn ghost" href="${esc(dl)}" target="_blank" rel="noopener noreferrer">⬇ تنزيل</a>`:''}</div></div>`;
+}
 function render(){
-  let c=`<button type="button" data-v="">${I('home')}الرئيسية</button>`;
-  const sep=I('back');
-  if(si!==null&&DATA[si])c+=sep+crumbBtn(DATA[si].name,`data-v="" data-s="${si}"`);
-  if(view==='contribs'||view==='contrib'||view==='contribList')c+=sep+crumbBtn('المشاركات الطلابية','data-v="contribs"');
-  if(view==='contribList')c+=sep+crumbBtn('مشاركات','data-v="contribList"');
-  $('crumb').innerHTML=c;
-  let h='';
-  if(view==='contrib'){
-    h=`<form class="box" id="cform" autocomplete="off"><h2>إضافة مشاركة</h2>
-<input id="ct" required maxlength="120" placeholder="عنوان الملخص">
-<input id="ca" required maxlength="80" placeholder="اسم الطالب">
-<input id="cl" type="url" required maxlength="300" dir="ltr" placeholder="رابط Google Drive أو رابط الملزمة">
-<small id="cerr"></small><button class="btn" type="submit">حفظ</button></form>`;
-  }else if(view==='contribs'){
-    const n=readContribs().length;
-    h='<h2>المشاركات الطلابية</h2><div class="list">'+FIXED.map(x=>`<div class="card"><div class="row"><span class="tile">${I('people')}</span><div><b>${esc(x.title)}</b><br><small>${esc(x.note)}</small></div></div>${link(safeUrl(x.url),'معاينة')}</div>`).join('')+'</div>'
-      +''
-      +`<div class="card"><div><b>شارك ملخصك أو ملزمتك</b><br><small>تواصل مع البوت على واتساب وأرسل له الملف مع اسمك وعنوان الملخص، وسيُضاف بعد المراجعة.</small></div><a class="btn" href="https://wa.me/9647772840326" target="_blank" rel="noopener noreferrer">تواصل عبر واتساب</a></div>`;
-  }else if(view==='contribList'){
-    const l=readContribs();
-    h='<h2>مشاركات</h2>';
-    h+=l.length?'<div class="list">'+l.map(x=>`<div class="card"><div class="row"><span class="tile">${I('file')}</span><div><b>${esc(x.title)}</b><br><small>${esc(x.author)}${x.note?' — '+esc(x.note):''}</small></div></div><div class="actions">${x.url?link(x.url,'معاينة'):''}<button type="button" class="btn danger" data-del="${x.id}">حذف</button></div></div>`).join('')+'</div>':'<p class="muted" style="margin-bottom:16px">لا توجد مشاركات حالياً.</p>';
-    h+=`<button type="button" class="btn ghost" data-v="contrib">${I('plus')}إضافة مشاركة</button>`;
-  }else if(si===null||!DATA[si]){
-    h='<h2>الكورسات الدراسية</h2><div class="grid">'+DATA.map((s,i)=>folder('folder',s.name,s.subjects.length+' مواد',`data-v="" data-s="${i}"`)).join('')
-      +folder('people','المشاركات الطلابية',FIXED.length+' مشاركات','data-v="contribs"')+'</div>';
-  }else if(ji===null||!DATA[si].subjects[ji]){
-    const s=DATA[si];
-    h=`<h2>مواد ${esc(s.name)}</h2>`;
-    h+=s.subjects.length?'<div class="grid">'+s.subjects.map((x,j)=>folder('book',x.name,x.files.length+' ملفات',`data-v="" data-s="${si}" data-j="${j}"`)).join('')+'</div>':'<p class="muted">لا توجد مواد مضافة حالياً.</p>';
-  }else{
-    const x=DATA[si].subjects[ji];
-    h=`<h2>${esc(x.name)}</h2><div class="list">`+x.files.map(f=>`<div class="card"><div class="row"><span class="tile">${I('file')}</span><b>${esc(f.title)}</b></div>${link(safeUrl(f.url),'معاينة')}</div>`).join('')+'</div>';
-    if(x.folder)h+=`<a class="btn ghost" href="${esc(safeUrl(x.folder))}" target="_blank" rel="noopener noreferrer">📂 كل ملفات المادة على Drive</a>`;
-  }
+  let h=DATA.map((c,i)=>sec('s-'+i,'📁','📂',c.name,c.subjects.length+' مواد',
+    c.subjects.length?c.subjects.map((s,j)=>sec('s-'+i+'-'+j,'📚','📖',s.name,s.files.length+' ملفات',
+      s.files.map(fileRow).join('')+(s.folder?`<a class="btn ghost" href="${esc(safeUrl(s.folder))}" target="_blank" rel="noopener noreferrer">📂 كل ملفات المادة على Drive</a>`:''))).join(''):'<p class="muted">لا توجد مواد مضافة حالياً.</p>')).join('');
+  h+=sec('s-c','🎓','📝','المشاركات الطلابية',FIXED.length+' مشاركات',
+    FIXED.map(x=>`<div class="frow"><span class="fname">🎓 ${esc(x.title)}</span><div class="actions"><button type="button" class="btn" data-prev="${x.i}">معاينة</button><a class="btn ghost" href="${esc(ITEMS[x.i].url)}" target="_blank" rel="noopener noreferrer">فتح في Drive</a></div></div>`).join('')
+    +`<div class="card"><div><b>ساهم بملخصك أو ملزمتك</b><br><small>تواصل معنا على واتساب وأرسل الملف مع اسمك وعنوان الملخص، وسيُضاف بعد المراجعة.</small></div><a class="btn" href="${WA}" target="_blank" rel="noopener noreferrer">تواصل عبر واتساب</a></div>`);
   $('app').innerHTML=h;
 }
 
-/* ===== الأحداث (بدون onclick داخل النصوص) ===== */
-document.addEventListener('click',e=>{
-  const d=e.target.closest('[data-del]');
-  if(d){const id=Number(d.dataset.del);writeContribs(readContribs().filter(x=>x.id!==id));render();return}
-  const t=e.target.closest('[data-v]');
-  if(t)go(t.dataset.v,t.dataset.s===undefined?null:+t.dataset.s,t.dataset.j===undefined?null:+t.dataset.j);
+/* ===== المعاينة ===== */
+let lastFocus=null;
+function openPrev(i){
+  const it=ITEMS[i];if(!it||!it.url)return;
+  const src=previewSrc(it.url),dl=dlUrl(it.url);
+  lastFocus=document.activeElement;
+  $('mt').textContent=it.title;
+  $('mf').src=src;
+  $('mo').href=it.url;
+  $('md').hidden=!dl;if(dl)$('md').href=dl;
+  $('modal').hidden=false;document.body.style.overflow='hidden';
+  $('mc').focus();
+}
+function closePrev(){
+  $('modal').hidden=true;$('mf').removeAttribute('src');document.body.style.overflow='';
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+/* ===== القسم الجانبي ===== */
+function side(on){
+  document.body.classList.toggle('sideopen',on);
+  if(on)setTimeout(()=>$('q').focus(),280);
+}
+function goto(key){
+  side(false);
+  const [i,j]=key.split('-');
+  const a=$('s-'+i),b=$('s-'+i+'-'+j);
+  if(a)a.open=true;if(b)b.open=true;
+  (b||a).scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('q').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase(),out=$('res');
+  if(!q){out.innerHTML='';return}
+  const r=[];
+  DATA.forEach((c,i)=>c.subjects.forEach((s,j)=>{
+    if(s.name.toLowerCase().includes(q))r.push(`<button type="button" class="card" data-goto="${i}-${j}"><span class="em">📚</span><span><b>${esc(s.name)}</b><br><small>${esc(c.name)}</small></span></button>`);
+    s.files.forEach(f=>{if(f.title.toLowerCase().includes(q))r.push(`<div class="card"><div><b>📑 ${esc(f.title)}</b><br><small>${esc(s.name)}</small></div><button type="button" class="btn" data-prev="${f.i}">معاينة</button></div>`)});
+  }));
+  out.innerHTML=r.length?r.slice(0,30).join(''):'<p class="muted">لا توجد نتائج.</p>';
 });
-document.addEventListener('submit',e=>{
-  e.preventDefault();
-  if(e.target.id!=='cform')return;
-  const title=clip($('ct').value,120),author=clip($('ca').value,80),url=safeUrl($('cl').value);
-  if(!title||!author)return;
-  if(!url){$('cerr').textContent='يرجى إدخال رابط صحيح من Google Drive أو Google Docs يبدأ بـ https.';return}
-  const l=readContribs();
-  l.unshift({id:Date.now(),title,author,note:'',url});
-  writeContribs(l.slice(0,200));go('contribList');
+document.addEventListener('click',e=>{
+  document.body.classList.add('live');
+  const t=e.target;
+  let x;
+  if((x=t.closest('[data-prev]')))return openPrev(+x.dataset.prev);
+  if(t.closest('[data-close]'))return closePrev();
+  if(t.id==='modal')return closePrev();
+  if((x=t.closest('[data-goto]')))return goto(x.dataset.goto);
+  if(t.closest('[data-side]'))return side(true);
+  if(t.closest('[data-sideclose]'))return side(false);
+  if(t.closest('[data-top]'))return window.scrollTo({top:0,behavior:'smooth'});
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(!$('modal').hidden)closePrev();else side(false);
 });
 
 /* ===== صوت النقر ===== */
@@ -206,9 +246,9 @@ function beep(){
     o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.08);
   }catch(e){}
 }
-const label=()=>{$('snd').innerHTML=I(soundOn?'on':'off')};
+const label=()=>{$('snd').textContent=soundOn?'🔊':'🔇'};
 $('snd').addEventListener('click',()=>{soundOn=!soundOn;try{localStorage.setItem('cnc_sound',soundOn?'on':'off')}catch(e){}label()});
-document.addEventListener('click',e=>{if(e.target.closest('button,a'))beep()},true);
+document.addEventListener('click',e=>{if(e.target.closest('button,a,summary'))beep()},true);
 label();
 render();
 </script>

@@ -81,7 +81,7 @@ footer div:first-child{color:var(--mustard);font-weight:700;font-size:.9rem;marg
   <div class="actions">
     <button class="btn ghost" type="button" data-side aria-label="فتح البحث">🔍 بحث</button>
     <button class="btn ghost" id="snd" type="button" aria-label="تشغيل أو إطفاء صوت النقر"></button>
-    <a class="btn ghost" href="https://wa.me/9647772840326" target="_blank" rel="noopener noreferrer">+ مساهمة</a>
+    <a class="btn ghost" href="https://t.me/cnc1help1bot" target="_blank" rel="noopener noreferrer">تواصل مع البوت</a>
   </div>
 </header>
 <div id="ov" data-sideclose></div>
@@ -137,7 +137,7 @@ const DATA=[
  {name:'الكورس الثاني',subjects:[]}
 ];
 const FIXED=[{title:'الطالب حبيب مظاهر',url:'https://drive.google.com/drive/folders/17sDNDZ1KFGqAcnwJk9sOzPrv6AIzNn2s'}];
-const WA='https://wa.me/9647772840326';
+const WA='https://t.me/cnc1help1bot';
 
 /* ===== أمان ===== */
 const esc=s=>String(s==null?'':s).replace(/[&<>"'`]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -174,7 +174,7 @@ function render(){
       s.files.map(fileRow).join('')+(s.folder?`<a class="btn ghost" href="${esc(safeUrl(s.folder))}" target="_blank" rel="noopener noreferrer">📂 كل ملفات المادة على Drive</a>`:''))).join(''):'<p class="muted">لا توجد مواد مضافة حالياً.</p>')).join('');
   h+=sec('s-c','🎓','📝','المشاركات الطلابية',FIXED.length+' مشاركات',
     FIXED.map(x=>`<div class="frow"><span class="fname">🎓 ${esc(x.title)}</span><div class="actions"><button type="button" class="btn" data-prev="${x.i}">معاينة</button><a class="btn ghost" href="${esc(ITEMS[x.i].url)}" target="_blank" rel="noopener noreferrer">فتح في Drive</a></div></div>`).join('')
-    +`<div class="card"><div><b>ساهم بملخصك أو ملزمتك</b><br><small>تواصل معنا على واتساب وأرسل الملف مع اسمك وعنوان الملخص، وسيُضاف بعد المراجعة.</small></div><a class="btn" href="${WA}" target="_blank" rel="noopener noreferrer">تواصل عبر واتساب</a></div>`);
+    +`<div class="card"><div><b>ساهم بملخصك أو ملزمتك</b><br><small>تواصل مع البوت على تلغرام وأرسل الملف مع اسمك وعنوان الملخص، وسيُضاف بعد المراجعة.</small></div><a class="btn" href="${WA}" target="_blank" rel="noopener noreferrer">تواصل مع البوت</a></div>`);
   $('app').innerHTML=h;
 }
 
